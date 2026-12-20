@@ -1,0 +1,11 @@
+{%- comment -%}
+  A "for you" section of the storefront. Render it where the products are listed: {% render 'for-you' %}
+  Without personalisation consent the list keeps the order below.
+{%- endcomment -%}
+<div id="for-you">
+  {%- for product in collections.all.products limit: 12 -%}
+    <a data-product-id="{{ product.id }}" href="{{ product.url }}">{{ product.title }}</a>
+  {%- endfor -%}
+</div>
+<script type="application/json" id="for-you-candidates">{{ collections.all.products | map: 'id' | json }}</script>
+<script type="module" src="{{ 'for-you.js' | asset_url }}"></script>

@@ -1,0 +1,14 @@
+{%- comment -%}
+  Render once in layout/theme.liquid, before </body>: {% render 'bivrotha' %}
+  The page's facts go out as JSON, so assets/bivrotha.js has no Liquid in it.
+{%- endcomment -%}
+<script type="application/json" id="bivrotha-page">
+  {
+    "customerId": {{ customer.id | json }},
+    "productId": {{ product.id | json }},
+    "price": {{ product.price | divided_by: 100.0 | json }},
+    "currency": {{ shop.currency | json }},
+    "category": {{ product.type | json }}
+  }
+</script>
+<script type="module" src="{{ 'bivrotha.js' | asset_url }}"></script>

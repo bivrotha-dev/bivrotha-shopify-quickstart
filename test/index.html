@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <!-- A stand-in for a rendered product page, so CI can load the theme assets in a browser. -->
+  <body>
+    <script type="application/json" id="bivrotha-page">
+      { "customerId": 42, "productId": 7, "price": 19.5, "currency": "EUR", "category": "shirt" }
+    </script>
+    <script type="application/json" id="for-you-candidates">[7, 8, 9]</script>
+    <div id="for-you">
+      <a data-product-id="7" href="/products/a">A</a>
+      <a data-product-id="8" href="/products/b">B</a>
+    </div>
+    <script>
+      window.Shopify = {
+        customerPrivacy: { analyticsProcessingAllowed: () => true, preferencesProcessingAllowed: () => true },
+      };
+    </script>
+    <script type="module" src="../assets/bivrotha.js"></script>
+    <script type="module" src="../assets/for-you.js"></script>
+  </body>
+</html>
