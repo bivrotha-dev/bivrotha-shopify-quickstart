@@ -1,5 +1,5 @@
 // region: recommend
-import { recommend } from "https://cdn.jsdelivr.net/npm/@bivrotha/sdk@0.4.1/dist/full.js";
+import { recommend } from "https://cdn.jsdelivr.net/npm/@bivrotha/sdk@0.5.0/dist/full.js";
 
 const candidateIds = JSON.parse(document.getElementById("for-you-candidates")?.textContent ?? "[]");
 const items = await recommend({ candidateIds, limit: 4 }); // [{ id, score }], [] without personalisation consent

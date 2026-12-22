@@ -1,4 +1,4 @@
-import { identify, init, track } from "https://cdn.jsdelivr.net/npm/@bivrotha/sdk@0.4.1/dist/full.js";
+import { identify, init, track } from "https://cdn.jsdelivr.net/npm/@bivrotha/sdk@0.5.0/dist/full.js";
 
 const page = JSON.parse(document.getElementById("bivrotha-page")?.textContent ?? "{}");
 
